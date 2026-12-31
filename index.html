@@ -35,7 +35,7 @@
       display: none;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 250, 240, 0.88);
+      background: rgba(255, 250, 240, 0.9);
       padding: 5px 6px;
       border-radius: 999px;
       border: 1px solid rgba(128, 0, 0, 0.18);
@@ -48,7 +48,7 @@
     .tab-btn {
       border: 0;
       background: transparent;
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 999px;
       font-family: "Caveat", cursive;
       font-size: 1.02rem;
@@ -379,7 +379,7 @@
     #page3.shown { display: block; }
     .page3-back {
       position: fixed; top: 72px; right: 16px; z-index: 60;
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.75);
       border: 1px solid rgba(42, 90, 58, 0.18);
       border-radius: 999px; padding: 7px 14px; cursor: pointer;
       color: #2a5a3a; font-family: "Caveat", cursive; font-size: 1rem; font-weight: 700;
@@ -577,13 +577,13 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 10px;
     }
     .admin-overlay.shown { display: flex; }
     .admin-panel {
       width: 100%;
-      max-width: 520px;
-      max-height: 92dvh;
+      max-width: 540px;
+      max-height: 94dvh;
       background: #fffaf0;
       color: #3a1a1a;
       border-radius: 18px;
@@ -598,7 +598,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 18px;
+      padding: 12px 14px;
       background: linear-gradient(135deg, #800000, #b83246);
       color: #fff;
       gap: 8px;
@@ -606,73 +606,79 @@
     .admin-header h3 {
       margin: 0;
       font-family: "Dancing Script", cursive;
-      font-size: 1.55rem;
+      font-size: 1.4rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .admin-header-btns {
       display: flex;
       gap: 6px;
       align-items: center;
+      flex-shrink: 0;
     }
     .admin-close, .admin-logout {
       background: rgba(255, 255, 255, 0.22);
       border: 0;
       color: #fff;
-      height: 34px;
+      height: 32px;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      padding: 0 11px;
+      padding: 0 10px;
     }
-    .admin-close { width: 34px; padding: 0; font-size: 1rem; }
+    .admin-close { width: 32px; padding: 0; font-size: 0.95rem; }
     .admin-tabs {
       display: flex;
       gap: 4px;
-      padding: 8px 10px;
+      padding: 7px 8px;
       background: #f5e6cc;
       border-bottom: 1px solid rgba(128, 0, 0, 0.12);
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
     .admin-tab {
       border: 0;
       background: transparent;
-      padding: 7px 11px;
+      padding: 6px 10px;
       border-radius: 8px;
       font-family: "Caveat", cursive;
-      font-size: 1.05rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #6b1f2e;
       cursor: pointer;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .admin-tab.active {
       background: #800000;
       color: #fff;
     }
     .admin-body {
-      padding: 16px 18px 20px;
+      padding: 14px 14px 18px;
       overflow-y: auto;
       flex: 1;
     }
     .admin-pane { display: none; }
     .admin-pane.active { display: block; }
-    .admin-field { margin-bottom: 14px; }
+    .admin-field { margin-bottom: 12px; }
     .admin-field label {
       display: block;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: #6b1f2e;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .admin-input, .admin-textarea {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       border: 1.5px solid rgba(128, 0, 0, 0.22);
       background: #fff;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       color: #3a1a1a;
       outline: none;
     }
@@ -680,7 +686,7 @@
       border-color: #9e1b32;
     }
     .admin-textarea {
-      min-height: 96px;
+      min-height: 90px;
       resize: vertical;
       font-family: inherit;
       line-height: 1.45;
@@ -688,11 +694,11 @@
     .admin-btn {
       border: 0;
       border-radius: 10px;
-      padding: 10px 15px;
+      padding: 10px 14px;
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.15s ease;
     }
     .admin-btn:active { transform: scale(0.97); }
     .admin-btn.primary {
@@ -705,13 +711,8 @@
       color: #fff;
       width: 100%;
     }
-    .admin-btn.blue {
-      background: linear-gradient(135deg, #1e4b85, #2d6cdf);
-      color: #fff;
-      width: 100%;
-    }
-    .admin-btn.teal {
-      background: linear-gradient(135deg, #0f6b6b, #199999);
+    .admin-btn.orange {
+      background: linear-gradient(135deg, #b85d19, #e07b2a);
       color: #fff;
       width: 100%;
     }
@@ -725,15 +726,15 @@
       color: #991b1b;
       border: 1px solid #fca5a5;
       padding: 6px 10px;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
     .admin-hint {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #7a5a4a;
       background: #f7ebd4;
-      padding: 9px 11px;
+      padding: 8px 10px;
       border-radius: 9px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       line-height: 1.45;
     }
     .admin-row {
@@ -745,15 +746,15 @@
     .admin-pic-preview {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: #f7ebd4;
-      padding: 10px;
+      padding: 9px;
       border-radius: 12px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
     }
     .admin-pic-preview img {
-      width: 64px;
-      height: 64px;
+      width: 60px;
+      height: 60px;
       object-fit: cover;
       border-radius: 8px;
       background: #fff;
@@ -761,21 +762,21 @@
       flex-shrink: 0;
     }
     .admin-pic-info { flex: 1; min-width: 0; }
-    .admin-pic-info strong { display: block; font-size: 0.92rem; margin-bottom: 3px; }
-    .admin-pic-info span { font-size: 0.78rem; color: #7a5a4a; }
+    .admin-pic-info strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .admin-pic-info span { font-size: 0.75rem; color: #7a5a4a; }
     .admin-photo-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px;
+      gap: 8px;
+      padding: 7px;
       background: #fff;
       border: 1px solid rgba(128, 0, 0, 0.14);
       border-radius: 10px;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .admin-photo-item img {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       object-fit: cover;
       border-radius: 7px;
       background: #f3e6ea;
@@ -784,19 +785,16 @@
     .admin-photo-meta {
       flex: 1;
       min-width: 0;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #5a3a3a;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .admin-save-bar {
-      padding: 12px 16px;
+      padding: 10px 14px;
       background: #f5e6cc;
       border-top: 1px solid rgba(128, 0, 0, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
     .admin-toast {
       position: fixed;
@@ -807,7 +805,7 @@
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       z-index: 500;
       opacity: 0;
@@ -819,35 +817,25 @@
     }
     .admin-toast.shown { opacity: 1; }
 
-    .cloud-box {
-      background: #eafaf7;
-      border: 1px solid rgba(15, 107, 107, 0.28);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-    .cloud-box .admin-hint {
-      background: rgba(255, 255, 255, 0.8);
-      margin-bottom: 10px;
-    }
-    .gh-box {
+    .export-box {
       background: #eef5ff;
       border: 1px solid rgba(30, 75, 133, 0.25);
       border-radius: 12px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .gh-box .admin-hint {
-      background: rgba(255, 255, 255, 0.75);
-      margin-bottom: 10px;
-    }
-    .gh-status {
-      font-size: 0.86rem;
+    .export-code-ta {
+      width: 100%;
+      height: 150px;
+      font-family: monospace;
+      font-size: 0.75rem;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(128, 0, 0, 0.22);
+      background: #fff;
+      color: #3a1a1a;
       margin-top: 8px;
-      font-weight: 700;
-      color: #1e4b85;
-      min-height: 1.2em;
-      line-height: 1.35;
+      margin-bottom: 8px;
     }
 
     .hidden { display: none !important; }
@@ -855,7 +843,7 @@
 </head>
 <body>
 
-  <!-- SAVED ADMIN CONFIG -->
+  <!-- SAVED ADMIN CONFIG (all pictures & settings baked in here) -->
   <script id="saved-config" type="application/json">{}</script>
 
   <!-- ====== TOP SWITCHER TABS ====== -->
@@ -1141,7 +1129,7 @@
   <div class="admin-overlay" id="admin-overlay">
     <div class="admin-panel" role="dialog" aria-modal="true" aria-label="Admin Panel">
       <div class="admin-header">
-        <h3>⚙️ Website Admin Panel</h3>
+        <h3>⚙️ Admin Panel</h3>
         <div class="admin-header-btns">
           <button class="admin-logout" id="admin-logout" title="Lock Admin Panel">🔒 Lock</button>
           <button class="admin-close" id="admin-close" aria-label="Close Admin">✕</button>
@@ -1150,9 +1138,10 @@
 
       <div class="admin-tabs">
         <button class="admin-tab active" data-pane="pin">🔒 PIN</button>
-        <button class="admin-tab" data-pane="gallery">🖼️ Gallery Photos</button>
-        <button class="admin-tab" data-pane="mainpics">💝 Main Pictures</button>
-        <button class="admin-tab" data-pane="texts">☁️ Publish & Texts</button>
+        <button class="admin-tab" data-pane="gallery">🖼️ Photos</button>
+        <button class="admin-tab" data-pane="mainpics">💝 Main Pics</button>
+        <button class="admin-tab" data-pane="texts">📝 Texts</button>
+        <button class="admin-tab" data-pane="export">📤 Get Full Code</button>
       </div>
 
       <div class="admin-body">
@@ -1160,8 +1149,7 @@
         <div class="admin-pane active" id="pane-pin">
           <div class="admin-hint">
             <strong>Secret Admin Access Code:</strong> <span id="admin-secret-display">1999</span><br>
-            <strong>Romantic Padlock PIN:</strong> <strong id="admin-current-pin">1511</strong><br>
-            Tap <strong>Save</strong> after entering new 4-digit codes.
+            <strong>Romantic Padlock PIN:</strong> <strong id="admin-current-pin">1511</strong>
           </div>
           <div class="admin-field">
             <label for="admin-new-pin">New 4-Digit Romantic Padlock PIN</label>
@@ -1169,7 +1157,7 @@
           </div>
           <button class="admin-btn primary" id="admin-save-pin">Save New Romantic PIN</button>
 
-          <hr style="margin:18px 0;border:0;border-top:1px solid rgba(128,0,0,0.14);">
+          <hr style="margin:16px 0;border:0;border-top:1px solid rgba(128,0,0,0.14);">
 
           <div class="admin-field">
             <label for="admin-new-secret">Change Secret Admin Access Code</label>
@@ -1181,7 +1169,7 @@
         <!-- PANE 2: GALLERY PHOTOS -->
         <div class="admin-pane" id="pane-gallery">
           <div class="admin-hint">
-            Add photos from your device or URL, then tap <strong>☁️ Publish Live to Cloud</strong> in the Publish tab so friends see them too!
+            Add or remove gallery photos here, then open <strong>📤 Get Full Code</strong> to download/copy your updated website code.
           </div>
           <div class="admin-field">
             <label>Add Photos from Device (Multiple Allowed)</label>
@@ -1194,7 +1182,7 @@
               <button class="admin-btn soft" id="admin-add-url-photo">Add URL</button>
             </div>
           </div>
-          <label style="display:block;font-size:0.85rem;font-weight:700;color:#6b1f2e;margin:14px 0 8px;">Current Gallery Photos (<span id="admin-gallery-count">0</span>)</label>
+          <label style="display:block;font-size:0.82rem;font-weight:700;color:#6b1f2e;margin:12px 0 6px;">Current Gallery Photos (<span id="admin-gallery-count">0</span>)</label>
           <div id="admin-gallery-list"></div>
         </div>
 
@@ -1209,9 +1197,9 @@
             <div class="admin-pic-info">
               <strong>Main Couple Picture</strong>
               <span>Shown under "From me to you."</span>
-              <div class="admin-row" style="margin-top:6px;">
-                <input type="file" accept="image/*" id="file-couple" style="font-size:0.8rem;max-width:150px;">
-                <button class="admin-btn soft" data-reset="coupleIllustration" style="padding:5px 9px;font-size:0.8rem;">Reset Default</button>
+              <div class="admin-row" style="margin-top:5px;">
+                <input type="file" accept="image/*" id="file-couple" style="font-size:0.76rem;max-width:145px;">
+                <button class="admin-btn soft" data-reset="coupleIllustration" style="padding:4px 8px;font-size:0.78rem;">Reset Default</button>
               </div>
             </div>
           </div>
@@ -1221,9 +1209,9 @@
             <div class="admin-pic-info">
               <strong>Top-Left Roses / Decor</strong>
               <span>Top-left corner decoration</span>
-              <div class="admin-row" style="margin-top:6px;">
-                <input type="file" accept="image/*" id="file-roses" style="font-size:0.8rem;max-width:150px;">
-                <button class="admin-btn soft" data-reset="topLeftDecor" style="padding:5px 9px;font-size:0.8rem;">Reset Default</button>
+              <div class="admin-row" style="margin-top:5px;">
+                <input type="file" accept="image/*" id="file-roses" style="font-size:0.76rem;max-width:145px;">
+                <button class="admin-btn soft" data-reset="topLeftDecor" style="padding:4px 8px;font-size:0.78rem;">Reset Default</button>
               </div>
             </div>
           </div>
@@ -1233,49 +1221,16 @@
             <div class="admin-pic-info">
               <strong>Gift Box Picture (Page 1)</strong>
               <span>First screen tap-to-open box</span>
-              <div class="admin-row" style="margin-top:6px;">
-                <input type="file" accept="image/*" id="file-gift" style="font-size:0.8rem;max-width:150px;">
-                <button class="admin-btn soft" data-reset="giftBox" style="padding:5px 9px;font-size:0.8rem;">Reset Default</button>
+              <div class="admin-row" style="margin-top:5px;">
+                <input type="file" accept="image/*" id="file-gift" style="font-size:0.76rem;max-width:145px;">
+                <button class="admin-btn soft" data-reset="giftBox" style="padding:4px 8px;font-size:0.78rem;">Reset Default</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- PANE 4: JSONBIN.IO CLOUD SYNC + COPY CODE + TEXTS -->
+        <!-- PANE 4: TEXTS -->
         <div class="admin-pane" id="pane-texts">
-          <!-- JSONBIN.IO CLOUD SYNC -->
-          <div class="cloud-box">
-            <div class="admin-hint">
-              <strong>☁️ Live Cloud Sync (JSONBin.io — Fast & Reliable)</strong><br>
-              1. Go to <b>jsonbin.io</b> → Sign Up (free) → tap <b>API Keys</b> and copy your <b>X-MASTER-KEY</b>.<br>
-              2. Go to <b>Bins → Create Bin</b>, paste <code>{}</code>, tap <b>Create</b>, and copy the <b>Bin ID</b>.<br>
-              3. Paste both below and tap <b>Publish Live to Cloud</b>. Friends will automatically load new photos, PIN & texts!
-            </div>
-            <div class="admin-field">
-              <label for="jsonbin-key-input">JSONBin.io X-MASTER-KEY</label>
-              <input id="jsonbin-key-input" class="admin-input" type="password" placeholder="$2b$10$..." autocomplete="off">
-            </div>
-            <div class="admin-field">
-              <label for="jsonbin-bin-input">JSONBin.io Bin ID</label>
-              <input id="jsonbin-bin-input" class="admin-input" type="text" placeholder="65f1a2b3c4d5e6f7a8b9c0d1" autocomplete="off">
-            </div>
-            <button class="admin-btn teal" id="cloud-publish-btn">☁️ Publish Live to Cloud (Friends See Instantly)</button>
-            <div class="gh-status" id="cloud-status"></div>
-            <div id="cloud-share-wrap" style="margin-top:8px;display:none;">
-              <div style="font-size:0.78rem;font-weight:700;color:#0f6b6b;margin-bottom:4px;">Share this link with friends:</div>
-              <input id="cloud-share-link" class="admin-input" type="text" readonly style="font-size:0.8rem;background:#fff;">
-            </div>
-          </div>
-
-          <!-- 1-TAP COPY FOR GITHUB -->
-          <div class="gh-box" style="background:#fff5eb;border-color:rgba(180,90,20,0.28);">
-            <div class="admin-hint" style="background:rgba(255,255,255,0.8);">
-              <strong>📋 Alternative — 1-Tap Copy Code for GitHub:</strong><br>
-              Tap the button below → open GitHub <code>index.html</code> → tap ✏️ Edit → Select All → Paste → Commit.
-            </div>
-            <button class="admin-btn soft" id="copy-html-btn" style="width:100%;background:linear-gradient(135deg,#b85d19,#e07b2a);color:#fff;border:0;">📋 Copy Updated index.html Code</button>
-          </div>
-
           <div class="admin-field">
             <label for="admin-letter-text">Love Letter (Unlocked Page)</label>
             <textarea id="admin-letter-text" class="admin-textarea"></textarea>
@@ -1284,10 +1239,28 @@
             <label for="admin-ny-text">Happy New Year 2027 Note</label>
             <textarea id="admin-ny-text" class="admin-textarea"></textarea>
           </div>
+          <button class="admin-btn primary" id="admin-save-texts">Save Text Changes</button>
+        </div>
+
+        <!-- PANE 5: GET FULL UPDATED CODE -->
+        <div class="admin-pane" id="pane-export">
+          <div class="export-box">
+            <div class="admin-hint" style="margin-bottom:8px;">
+              <strong>📤 Step 1:</strong> Tap <b>Generate Full Updated Code</b> below.<br>
+              <strong>📤 Step 2:</strong> Tap <b>Download index.html</b> (or <b>Copy Full Code</b>).<br>
+              <strong>📤 Step 3:</strong> Upload / paste into GitHub <code>shahabullhaq51/Love/index.html</code> and Commit.<br>
+              <strong>📤 Step 4:</strong> Wait 1–2 min, then open <code>https://shahabullhaq51.github.io/Love/</code>
+            </div>
+            <button class="admin-btn orange" id="btn-generate-full-code">🔄 Generate Full Updated Code</button>
+            <textarea id="export-code-output" class="export-code-ta" readonly placeholder="Tap 'Generate Full Updated Code' above to create your full HTML code..."></textarea>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button class="admin-btn green" id="admin-download-html">⬇️ Download index.html (Upload to GitHub)</button>
+              <button class="admin-btn primary" id="btn-copy-full-code">📋 Copy Full Code to Clipboard</button>
+            </div>
+          </div>
 
           <div style="display:flex;flex-direction:column;gap:8px;">
-            <button class="admin-btn green" id="admin-download-html">⬇️ Download Updated index.html (File)</button>
-            <button class="admin-btn soft" id="admin-reset-all">🔄 Reset All Admin Changes</button>
+            <button class="admin-btn soft" id="admin-reset-all">🔄 Reset All Admin Changes to Default</button>
           </div>
         </div>
       </div>
@@ -1333,8 +1306,6 @@
 
         const defaults = {
           updatedAt: 0,
-          jsonbinKey: "",
-          jsonbinBinId: "",
           passcode: DEFAULT_PASSCODE,
           adminCode: DEFAULT_ADMIN_CODE,
           giftBox: "",
@@ -1348,7 +1319,7 @@
         const bakedTime = Number(baked && baked.updatedAt) || 0;
         const storedTime = Number(stored && stored.updatedAt) || 0;
         let merged;
-        if (bakedTime > storedTime) {
+        if (bakedTime >= storedTime && bakedTime > 0) {
           merged = Object.assign({}, defaults, baked);
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(merged)); } catch (e) {}
         } else if (storedTime > 0) {
@@ -1360,8 +1331,6 @@
         merged.passcode = String(merged.passcode || DEFAULT_PASSCODE).replace(/\D/g, "").slice(0, 4) || DEFAULT_PASSCODE;
         merged.adminCode = String(merged.adminCode || DEFAULT_ADMIN_CODE).replace(/\D/g, "").slice(0, 4) || DEFAULT_ADMIN_CODE;
         if (!Array.isArray(merged.galleryPhotos)) merged.galleryPhotos = DEFAULT_GALLERY.slice();
-        merged.jsonbinKey = String(merged.jsonbinKey || "").trim();
-        merged.jsonbinBinId = String(merged.jsonbinBinId || "").trim();
         return merged;
       }
 
@@ -1373,7 +1342,7 @@
           localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
           return true;
         } catch (err) {
-          alert("Phone storage is full! Try uploading fewer photos or use image URLs.");
+          alert("Phone storage is full! Try uploading fewer or smaller photos, or use image URLs.");
           return false;
         }
       }
@@ -1796,70 +1765,6 @@
       });
 
       /* =========================================================
-         JSONBIN.IO LIVE CLOUD SYNC (RELIABLE + CORS SUPPORTED)
-      ========================================================= */
-      const JSONBIN_BASKET_KEY = "loveWebsiteConfig";
-
-      async function jsonbinUpload(binId, apiKey, payload) {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            "X-Master-Key": apiKey
-          },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) {
-          const txt = await res.text().catch(() => "");
-          throw new Error(`Upload failed (${res.status}) ${txt.slice(0, 80)}`);
-        }
-      }
-
-      async function jsonbinDownload(binId, apiKey) {
-        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
-          headers: {
-            "X-Master-Key": apiKey
-          },
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error("Download failed " + res.status);
-        const data = await res.json();
-        return data.record || {};
-      }
-
-      // Auto-sync from JSONBin.io on page load so friends always see the latest updates
-      async function syncFromCloudIfConfigured() {
-        const apiKey = (config.jsonbinKey || "").trim();
-        const binId = (config.jsonbinBinId || "").trim();
-        if (!apiKey || !binId) return;
-        try {
-          const meta = await jsonbinDownload(binId, apiKey);
-          if (!meta || typeof meta !== "object") return;
-          const remoteTime = Number(meta.updatedAt) || 0;
-          const localTime = Number(config.updatedAt) || 0;
-          if (remoteTime <= localTime) return;
-
-          const updated = Object.assign({}, config, {
-            updatedAt: remoteTime,
-            passcode: String(meta.passcode || config.passcode),
-            adminCode: String(meta.adminCode || config.adminCode),
-            letterText: meta.letterText || config.letterText,
-            newYearNote: meta.newYearNote || config.newYearNote,
-            giftBox: meta.giftBox || "",
-            topLeftDecor: meta.topLeftDecor || "",
-            coupleIllustration: meta.coupleIllustration || "",
-            galleryPhotos: Array.isArray(meta.galleryPhotos) ? meta.galleryPhotos.slice() : config.galleryPhotos
-          });
-
-          config = updated;
-          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
-          applyVisualConfig();
-        } catch (e) {
-          // Silent fail if offline or invalid key
-        }
-      }
-
-      /* =========================================================
          SECRET ADMIN GATE + ADMIN PANEL LOGIC
       ========================================================= */
       const adminGateOverlay = document.getElementById("admin-gate-overlay");
@@ -1884,18 +1789,14 @@
       const adminGalleryCount = document.getElementById("admin-gallery-count");
       const adminLetterText = document.getElementById("admin-letter-text");
       const adminNyText = document.getElementById("admin-ny-text");
+      const adminSaveTexts = document.getElementById("admin-save-texts");
       const adminDownloadHtml = document.getElementById("admin-download-html");
+      const btnGenerateFullCode = document.getElementById("btn-generate-full-code");
+      const btnCopyFullCode = document.getElementById("btn-copy-full-code");
+      const exportCodeOutput = document.getElementById("export-code-output");
       const adminResetAll = document.getElementById("admin-reset-all");
       const adminSaveAll = document.getElementById("admin-save-all");
       const adminToast = document.getElementById("admin-toast");
-      const copyHtmlBtn = document.getElementById("copy-html-btn");
-
-      const jsonbinKeyInput = document.getElementById("jsonbin-key-input");
-      const jsonbinBinInput = document.getElementById("jsonbin-bin-input");
-      const cloudPublishBtn = document.getElementById("cloud-publish-btn");
-      const cloudStatus = document.getElementById("cloud-status");
-      const cloudShareWrap = document.getElementById("cloud-share-wrap");
-      const cloudShareLink = document.getElementById("cloud-share-link");
 
       function showToast(msg) {
         adminToast.textContent = msg;
@@ -1904,7 +1805,7 @@
         showToast._t = setTimeout(() => adminToast.classList.remove("shown"), 2400);
       }
 
-      // Compress uploaded photos so they stay crisp AND small enough for fast cloud/GitHub upload
+      // Compress uploaded photos to keep the generated index.html lightweight
       function compressImageFile(file, maxDim, quality) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
@@ -1938,8 +1839,6 @@
         adminNewSecret.value = "";
         adminLetterText.value = config.letterText;
         adminNyText.value = config.newYearNote;
-        jsonbinKeyInput.value = config.jsonbinKey || "";
-        jsonbinBinInput.value = config.jsonbinBinId || "";
 
         document.getElementById("prev-couple").src =
           config.coupleIllustration || "data:image/svg+xml;charset=utf-8," +
@@ -1974,7 +1873,7 @@
 
           const upBtn = document.createElement("button");
           upBtn.className = "admin-btn soft";
-          upBtn.style.padding = "5px 7px";
+          upBtn.style.padding = "4px 6px";
           upBtn.textContent = "↑";
           upBtn.disabled = idx === 0;
           upBtn.onclick = () => {
@@ -1989,7 +1888,7 @@
 
           const downBtn = document.createElement("button");
           downBtn.className = "admin-btn soft";
-          downBtn.style.padding = "5px 7px";
+          downBtn.style.padding = "4px 6px";
           downBtn.textContent = "↓";
           downBtn.disabled = idx === config.galleryPhotos.length - 1;
           downBtn.onclick = () => {
@@ -2090,8 +1989,20 @@
           document.querySelectorAll(".admin-pane").forEach(p => p.classList.remove("active"));
           btn.classList.add("active");
           document.getElementById("pane-" + btn.dataset.pane).classList.add("active");
+          if (btn.dataset.pane === "export") {
+            generateFullHtmlCode(false);
+          }
         });
       });
+
+      function captureCurrentFieldsIntoConfig() {
+        const pinCandidate = adminNewPin.value.replace(/\D/g, "").slice(0, 4);
+        if (pinCandidate.length === 4) config.passcode = pinCandidate;
+        const secretCandidate = adminNewSecret.value.replace(/\D/g, "").slice(0, 4);
+        if (secretCandidate.length === 4) config.adminCode = secretCandidate;
+        config.letterText = adminLetterText.value.trim() || DEFAULT_LETTER;
+        config.newYearNote = adminNyText.value.trim() || DEFAULT_NY_NOTE;
+      }
 
       adminSavePin.addEventListener("click", () => {
         const val = adminNewPin.value.replace(/\D/g, "").slice(0, 4);
@@ -2119,13 +2030,20 @@
         showToast("Secret Admin Code changed to " + val);
       });
 
+      adminSaveTexts.addEventListener("click", () => {
+        captureCurrentFieldsIntoConfig();
+        persistConfig();
+        applyVisualConfig();
+        showToast("Texts saved!");
+      });
+
       adminPhotoFiles.addEventListener("change", async e => {
         const files = Array.from(e.target.files || []);
         if (!files.length) return;
         showToast("Compressing " + files.length + " photo(s)...");
         for (const file of files) {
           try {
-            const dataUrl = await compressImageFile(file, 680, 0.70);
+            const dataUrl = await compressImageFile(file, 640, 0.7);
             config.galleryPhotos.push(dataUrl);
             persistConfig();
             renderAdminGalleryList();
@@ -2135,7 +2053,7 @@
           }
         }
         adminPhotoFiles.value = "";
-        showToast("Added! Now tap ☁️ Publish Live to Cloud");
+        showToast("Photos added!");
       });
 
       adminAddUrlPhoto.addEventListener("click", () => {
@@ -2152,7 +2070,7 @@
       document.getElementById("file-couple").addEventListener("change", async e => {
         const f = e.target.files[0];
         if (!f) return;
-        config.coupleIllustration = await compressImageFile(f, 680, 0.74);
+        config.coupleIllustration = await compressImageFile(f, 640, 0.72);
         persistConfig();
         applyVisualConfig();
         refreshAdminUI();
@@ -2162,7 +2080,7 @@
       document.getElementById("file-roses").addEventListener("change", async e => {
         const f = e.target.files[0];
         if (!f) return;
-        config.topLeftDecor = await compressImageFile(f, 560, 0.74);
+        config.topLeftDecor = await compressImageFile(f, 520, 0.72);
         persistConfig();
         applyVisualConfig();
         refreshAdminUI();
@@ -2172,7 +2090,7 @@
       document.getElementById("file-gift").addEventListener("change", async e => {
         const f = e.target.files[0];
         if (!f) return;
-        config.giftBox = await compressImageFile(f, 600, 0.76);
+        config.giftBox = await compressImageFile(f, 560, 0.74);
         persistConfig();
         applyVisualConfig();
         refreshAdminUI();
@@ -2190,23 +2108,12 @@
         });
       });
 
-      function captureCurrentFieldsIntoConfig() {
-        const pinCandidate = adminNewPin.value.replace(/\D/g, "").slice(0, 4);
-        if (pinCandidate.length === 4) config.passcode = pinCandidate;
-        const secretCandidate = adminNewSecret.value.replace(/\D/g, "").slice(0, 4);
-        if (secretCandidate.length === 4) config.adminCode = secretCandidate;
-        config.letterText = adminLetterText.value.trim() || DEFAULT_LETTER;
-        config.newYearNote = adminNyText.value.trim() || DEFAULT_NY_NOTE;
-        config.jsonbinKey = jsonbinKeyInput.value.trim();
-        config.jsonbinBinId = jsonbinBinInput.value.trim();
-      }
-
       adminSaveAll.addEventListener("click", () => {
         captureCurrentFieldsIntoConfig();
         persistConfig();
         applyVisualConfig();
         refreshAdminUI();
-        showToast("Saved on phone! Now tap ☁️ Publish Live to Cloud");
+        showToast("Saved on phone! Now open 📤 Get Full Code");
       });
 
       adminResetAll.addEventListener("click", () => {
@@ -2225,27 +2132,38 @@
         persistConfig();
         applyVisualConfig();
         refreshAdminUI();
+        exportCodeOutput.value = "";
         showToast("Reset complete");
       });
 
-      function buildStandaloneHtml() {
+      // --- GENERATE STANDALONE FULL HTML CODE WITH ALL PICTURES BAKED IN ---
+      function generateFullHtmlCode(showMsg) {
         captureCurrentFieldsIntoConfig();
-        const exportConfig = Object.assign({}, config, {
-          updatedAt: Date.now()
-        });
+        config.updatedAt = Date.now();
         persistConfig();
 
         const clone = document.documentElement.cloneNode(true);
+
+        // Bake current config into #saved-config
         const cfgScript = clone.querySelector("#saved-config");
         if (cfgScript) {
-          cfgScript.textContent = JSON.stringify(exportConfig).replace(/<\//g, "<\\/");
+          cfgScript.textContent = JSON.stringify(config).replace(/<\//g, "<\\/");
         }
 
+        // Clear runtime DOM content so exported page starts clean
         ["#bloom-field", "#photo-grid", "#loading-wreath"].forEach(sel => {
           const el = clone.querySelector(sel);
           if (el) el.innerHTML = "";
         });
 
+        // Clear export textarea so exported code doesn't recursively contain old code
+        const expTa = clone.querySelector("#export-code-output");
+        if (expTa) {
+          expTa.textContent = "";
+          expTa.value = "";
+        }
+
+        // Reset UI visibility classes to initial landing state
         const gl = clone.querySelector("#gift-landing");
         if (gl) gl.classList.remove("hidden", "state-bloom", "state-curtain");
 
@@ -2276,12 +2194,36 @@
         const ao = clone.querySelector("#admin-overlay");
         if (ao) ao.classList.remove("shown");
 
-        return "<!DOCTYPE html>\n" + clone.outerHTML;
+        const fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+        exportCodeOutput.value = fullHtml;
+
+        if (showMsg) {
+          const kb = Math.round(new Blob([fullHtml]).size / 1024);
+          showToast("✅ Full code generated (" + kb + " KB)");
+        }
+        return fullHtml;
       }
 
+      btnGenerateFullCode.addEventListener("click", () => {
+        generateFullHtmlCode(true);
+      });
+
+      btnCopyFullCode.addEventListener("click", async () => {
+        const fullHtml = generateFullHtmlCode(false);
+        try {
+          await navigator.clipboard.writeText(fullHtml);
+          showToast("✅ Copied Full Code! Paste into GitHub index.html");
+        } catch (e) {
+          exportCodeOutput.focus();
+          exportCodeOutput.select();
+          document.execCommand("copy");
+          showToast("✅ Copied Full Code! Paste into GitHub index.html");
+        }
+      });
+
       adminDownloadHtml.addEventListener("click", () => {
-        const htmlOut = buildStandaloneHtml();
-        const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+        const fullHtml = generateFullHtmlCode(false);
+        const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
@@ -2290,99 +2232,13 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast("Downloaded updated index.html!");
-      });
-
-      // 1-Tap Copy Code for GitHub editor
-      copyHtmlBtn.addEventListener("click", async () => {
-        const htmlOut = buildStandaloneHtml();
-        try {
-          await navigator.clipboard.writeText(htmlOut);
-          showToast("✅ Copied! Paste into GitHub index.html and Commit");
-        } catch (e) {
-          const ta = document.createElement("textarea");
-          ta.value = htmlOut;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          ta.remove();
-          showToast("✅ Copied! Paste into GitHub index.html and Commit");
-        }
-      });
-
-      // --- ONE-TAP JSONBIN.IO LIVE CLOUD PUBLISH ---
-      cloudPublishBtn.addEventListener("click", async () => {
-        captureCurrentFieldsIntoConfig();
-        const apiKey = jsonbinKeyInput.value.trim();
-        const binId = jsonbinBinInput.value.trim();
-
-        if (!apiKey || !binId) {
-          cloudStatus.textContent = "❌ Please paste both your JSONBin.io X-Master-Key and Bin ID first.";
-          cloudStatus.style.color = "#b02828";
-          return;
-        }
-
-        cloudPublishBtn.disabled = true;
-        cloudShareWrap.style.display = "none";
-        cloudStatus.style.color = "#0f6b6b";
-        cloudStatus.textContent = "Uploading pictures & settings to JSONBin.io...";
-
-        try {
-          const now = Date.now();
-          const payload = {
-            updatedAt: now,
-            passcode: config.passcode,
-            adminCode: config.adminCode,
-            letterText: config.letterText,
-            newYearNote: config.newYearNote,
-            giftBox: config.giftBox || "",
-            topLeftDecor: config.topLeftDecor || "",
-            coupleIllustration: config.coupleIllustration || "",
-            galleryPhotos: config.galleryPhotos.slice()
-          };
-
-          // Check total payload size (JSONBin free bin limit is 100KB; warn if too big)
-          const payloadStr = JSON.stringify(payload);
-          if (payloadStr.length > 95 * 1024) {
-            // If base64 images make it too large for the 100KB free bin, strip the giant base64 strings
-            // and tell user to use image URLs or upgrade bin size.
-            cloudStatus.textContent = "⚠️ Photos are too large for JSONBin's 100KB free bin (" +
-              (payloadStr.length / 1024).toFixed(0) + "KB). Use fewer/smaller photos or paste image URLs instead.";
-            cloudStatus.style.color = "#b02828";
-            cloudPublishBtn.disabled = false;
-            return;
-          }
-
-          await jsonbinUpload(binId, apiKey, payload);
-
-          config.updatedAt = now;
-          config.jsonbinKey = apiKey;
-          config.jsonbinBinId = binId;
-          persistConfig();
-
-          const shareUrl = `https://shahabullhaq51.github.io/Love/?v=${now}`;
-          cloudShareLink.value = shareUrl;
-          cloudShareWrap.style.display = "block";
-          cloudStatus.textContent = "✅ Published Live to JSONBin.io! Friends opening your link will now see all new pictures, PIN & texts.";
-          cloudStatus.style.color = "#0f6b6b";
-          showToast("☁️ Live Cloud Sync Complete!");
-        } catch (err) {
-          cloudStatus.textContent = "❌ Cloud Sync failed: " + (err.message || "Check your key/bin ID and internet");
-          cloudStatus.style.color = "#b02828";
-        } finally {
-          cloudPublishBtn.disabled = false;
-        }
+        showToast("⬇️ Downloaded index.html! Upload it to GitHub");
       });
 
       // --- INITIALIZE ---
       applyVisualConfig();
       buildLoadingWreath();
       giftBoxBtn.addEventListener("click", startGiftOpen);
-
-      // Auto-pull latest cloud changes for friends on every visit
-      syncFromCloudIfConfigured();
 
       if (location.hash === "#admin" || location.search.includes("admin")) {
         giftLanding.classList.add("hidden");
