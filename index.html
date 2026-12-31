@@ -1241,19 +1241,23 @@
           </div>
         </div>
 
-        <!-- PANE 4: CLOUD SYNC + COPY CODE + GITHUB + TEXTS -->
+        <!-- PANE 4: JSONBIN.IO CLOUD SYNC + COPY CODE + TEXTS -->
         <div class="admin-pane" id="pane-texts">
-          <!-- EASIEST: FREE CLOUD SYNC (NO GITHUB TOKEN NEEDED!) -->
+          <!-- JSONBIN.IO CLOUD SYNC -->
           <div class="cloud-box">
             <div class="admin-hint">
-              <strong>☁️ Easiest Way — Free Live Cloud Sync (No GitHub Token!)</strong><br>
-              1. Open <b>getpantry.cloud</b> in a new tab and enter any email to get your free <b>Pantry ID</b>.<br>
-              2. Paste the Pantry ID below and tap <b>Publish Live to Cloud</b>.<br>
-              3. Friends opening your link will automatically load all new photos, PIN & texts!
+              <strong>☁️ Live Cloud Sync (JSONBin.io — Fast & Reliable)</strong><br>
+              1. Go to <b>jsonbin.io</b> → Sign Up (free) → tap <b>API Keys</b> and copy your <b>X-MASTER-KEY</b>.<br>
+              2. Go to <b>Bins → Create Bin</b>, paste <code>{}</code>, tap <b>Create</b>, and copy the <b>Bin ID</b>.<br>
+              3. Paste both below and tap <b>Publish Live to Cloud</b>. Friends will automatically load new photos, PIN & texts!
             </div>
             <div class="admin-field">
-              <label for="pantry-id-input">Free Pantry ID (from getpantry.cloud)</label>
-              <input id="pantry-id-input" class="admin-input" type="text" placeholder="e.g. a1b2c3d4-1234-5678-9abc-def012345678" autocomplete="off">
+              <label for="jsonbin-key-input">JSONBin.io X-MASTER-KEY</label>
+              <input id="jsonbin-key-input" class="admin-input" type="password" placeholder="$2b$10$..." autocomplete="off">
+            </div>
+            <div class="admin-field">
+              <label for="jsonbin-bin-input">JSONBin.io Bin ID</label>
+              <input id="jsonbin-bin-input" class="admin-input" type="text" placeholder="65f1a2b3c4d5e6f7a8b9c0d1" autocomplete="off">
             </div>
             <button class="admin-btn teal" id="cloud-publish-btn">☁️ Publish Live to Cloud (Friends See Instantly)</button>
             <div class="gh-status" id="cloud-status"></div>
@@ -1263,7 +1267,7 @@
             </div>
           </div>
 
-          <!-- 1-TAP COPY FOR GITHUB (NO TOKEN NEEDED) -->
+          <!-- 1-TAP COPY FOR GITHUB -->
           <div class="gh-box" style="background:#fff5eb;border-color:rgba(180,90,20,0.28);">
             <div class="admin-hint" style="background:rgba(255,255,255,0.8);">
               <strong>📋 Alternative — 1-Tap Copy Code for GitHub:</strong><br>
@@ -1329,7 +1333,8 @@
 
         const defaults = {
           updatedAt: 0,
-          pantryId: "",
+          jsonbinKey: "",
+          jsonbinBinId: "",
           passcode: DEFAULT_PASSCODE,
           adminCode: DEFAULT_ADMIN_CODE,
           giftBox: "",
@@ -1355,7 +1360,8 @@
         merged.passcode = String(merged.passcode || DEFAULT_PASSCODE).replace(/\D/g, "").slice(0, 4) || DEFAULT_PASSCODE;
         merged.adminCode = String(merged.adminCode || DEFAULT_ADMIN_CODE).replace(/\D/g, "").slice(0, 4) || DEFAULT_ADMIN_CODE;
         if (!Array.isArray(merged.galleryPhotos)) merged.galleryPhotos = DEFAULT_GALLERY.slice();
-        merged.pantryId = String(merged.pantryId || "").trim();
+        merged.jsonbinKey = String(merged.jsonbinKey || "").trim();
+        merged.jsonbinBinId = String(merged.jsonbinBinId || "").trim();
         return merged;
       }
 
@@ -1790,45 +1796,44 @@
       });
 
       /* =========================================================
-         FREE CLOUD SYNC (PANTRY.CLOUD) — NO GITHUB TOKEN NEEDED
+         JSONBIN.IO LIVE CLOUD SYNC (RELIABLE + CORS SUPPORTED)
       ========================================================= */
-      const CLOUD_CONFIG_BASKET = "loveWebsiteConfig";
-      const CLOUD_GIFT_BASKET = "loveWebsiteGift";
-      const CLOUD_ROSE_BASKET = "loveWebsiteRoses";
-      const CLOUD_COUPLE_BASKET = "loveWebsiteCouple";
-      const CLOUD_PHOTO_PREFIX = "loveWebsitePhoto_";
+      const JSONBIN_BASKET_KEY = "loveWebsiteConfig";
 
-      function pantryUrl(pantryId, basket) {
-        return `https://getpantry.cloud/apiv1/pantry/${encodeURIComponent(pantryId)}/basket/${encodeURIComponent(basket)}`;
-      }
-
-      async function pantryPut(pantryId, basket, payload) {
-        const res = await fetch(pantryUrl(pantryId, basket), {
+      async function jsonbinUpload(binId, apiKey, payload) {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}`, {
           method: "PUT",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            "X-Master-Key": apiKey
+          },
           body: JSON.stringify(payload)
         });
         if (!res.ok) {
           const txt = await res.text().catch(() => "");
-          throw new Error(`Cloud upload failed (${res.status}) ${txt.slice(0, 80)}`);
+          throw new Error(`Upload failed (${res.status}) ${txt.slice(0, 80)}`);
         }
       }
 
-      async function pantryGet(pantryId, basket) {
-        const res = await fetch(pantryUrl(pantryId, basket) + "?t=" + Date.now(), {
-          method: "GET",
+      async function jsonbinDownload(binId, apiKey) {
+        const res = await fetch(`https://api.jsonbin.io/v3/b/${encodeURIComponent(binId)}/latest`, {
+          headers: {
+            "X-Master-Key": apiKey
+          },
           cache: "no-store"
         });
-        if (!res.ok) throw new Error("Cloud GET " + res.status);
-        return res.json();
+        if (!res.ok) throw new Error("Download failed " + res.status);
+        const data = await res.json();
+        return data.record || {};
       }
 
-      // Auto-sync from Cloud on page load so friends get the latest pictures, PIN, and texts
+      // Auto-sync from JSONBin.io on page load so friends always see the latest updates
       async function syncFromCloudIfConfigured() {
-        const pid = (config.pantryId || "").trim();
-        if (!pid) return;
+        const apiKey = (config.jsonbinKey || "").trim();
+        const binId = (config.jsonbinBinId || "").trim();
+        if (!apiKey || !binId) return;
         try {
-          const meta = await pantryGet(pid, CLOUD_CONFIG_BASKET);
+          const meta = await jsonbinDownload(binId, apiKey);
           if (!meta || typeof meta !== "object") return;
           const remoteTime = Number(meta.updatedAt) || 0;
           const localTime = Number(config.updatedAt) || 0;
@@ -1836,52 +1841,21 @@
 
           const updated = Object.assign({}, config, {
             updatedAt: remoteTime,
-            pantryId: pid,
             passcode: String(meta.passcode || config.passcode),
             adminCode: String(meta.adminCode || config.adminCode),
             letterText: meta.letterText || config.letterText,
             newYearNote: meta.newYearNote || config.newYearNote,
-            giftBox: meta.giftBoxIsCustom ? "__FETCH__" : "",
-            topLeftDecor: meta.topLeftDecorIsCustom ? "__FETCH__" : "",
-            coupleIllustration: meta.coupleIllustrationIsCustom ? "__FETCH__" : "",
+            giftBox: meta.giftBox || "",
+            topLeftDecor: meta.topLeftDecor || "",
+            coupleIllustration: meta.coupleIllustration || "",
             galleryPhotos: Array.isArray(meta.galleryPhotos) ? meta.galleryPhotos.slice() : config.galleryPhotos
           });
-
-          // Fetch custom main pictures in parallel if present
-          const tasks = [];
-          if (meta.giftBoxIsCustom) {
-            tasks.push(pantryGet(pid, CLOUD_GIFT_BASKET).then(d => { updated.giftBox = d.data || ""; }).catch(() => {}));
-          }
-          if (meta.topLeftDecorIsCustom) {
-            tasks.push(pantryGet(pid, CLOUD_ROSE_BASKET).then(d => { updated.topLeftDecor = d.data || ""; }).catch(() => {}));
-          }
-          if (meta.coupleIllustrationIsCustom) {
-            tasks.push(pantryGet(pid, CLOUD_COUPLE_BASKET).then(d => { updated.coupleIllustration = d.data || ""; }).catch(() => {}));
-          }
-
-          // Fetch each custom photo basket if needed
-          if (Array.isArray(meta.galleryPhotos)) {
-            meta.galleryPhotos.forEach((item, idx) => {
-              if (item === "__PHOTO_BASKET__") {
-                tasks.push(
-                  pantryGet(pid, CLOUD_PHOTO_PREFIX + idx)
-                    .then(d => { if (d && d.data) updated.galleryPhotos[idx] = d.data; })
-                    .catch(() => {})
-                );
-              }
-            });
-          }
-
-          await Promise.all(tasks);
-          updated.giftBox = updated.giftBox === "__FETCH__" ? "" : updated.giftBox;
-          updated.topLeftDecor = updated.topLeftDecor === "__FETCH__" ? "" : updated.topLeftDecor;
-          updated.coupleIllustration = updated.coupleIllustration === "__FETCH__" ? "" : updated.coupleIllustration;
 
           config = updated;
           try { localStorage.setItem(STORAGE_KEY, JSON.stringify(config)); } catch (e) {}
           applyVisualConfig();
         } catch (e) {
-          // Silent fail if offline or invalid Pantry ID
+          // Silent fail if offline or invalid key
         }
       }
 
@@ -1916,7 +1890,8 @@
       const adminToast = document.getElementById("admin-toast");
       const copyHtmlBtn = document.getElementById("copy-html-btn");
 
-      const pantryIdInput = document.getElementById("pantry-id-input");
+      const jsonbinKeyInput = document.getElementById("jsonbin-key-input");
+      const jsonbinBinInput = document.getElementById("jsonbin-bin-input");
       const cloudPublishBtn = document.getElementById("cloud-publish-btn");
       const cloudStatus = document.getElementById("cloud-status");
       const cloudShareWrap = document.getElementById("cloud-share-wrap");
@@ -1963,7 +1938,8 @@
         adminNewSecret.value = "";
         adminLetterText.value = config.letterText;
         adminNyText.value = config.newYearNote;
-        pantryIdInput.value = config.pantryId || "";
+        jsonbinKeyInput.value = config.jsonbinKey || "";
+        jsonbinBinInput.value = config.jsonbinBinId || "";
 
         document.getElementById("prev-couple").src =
           config.coupleIllustration || "data:image/svg+xml;charset=utf-8," +
@@ -2221,7 +2197,8 @@
         if (secretCandidate.length === 4) config.adminCode = secretCandidate;
         config.letterText = adminLetterText.value.trim() || DEFAULT_LETTER;
         config.newYearNote = adminNyText.value.trim() || DEFAULT_NY_NOTE;
-        config.pantryId = pantryIdInput.value.trim();
+        config.jsonbinKey = jsonbinKeyInput.value.trim();
+        config.jsonbinBinId = jsonbinBinInput.value.trim();
       }
 
       adminSaveAll.addEventListener("click", () => {
@@ -2251,15 +2228,10 @@
         showToast("Reset complete");
       });
 
-      function buildStandaloneHtml(cloudRef) {
+      function buildStandaloneHtml() {
         captureCurrentFieldsIntoConfig();
         const exportConfig = Object.assign({}, config, {
-          updatedAt: Date.now(),
-          // If cloud is active, store tiny cloud pointers instead of giant base64 strings
-          giftBox: cloudRef ? (cloudRef.customGift ? "__CLOUD__" : "") : config.giftBox,
-          topLeftDecor: cloudRef ? (cloudRef.customRoses ? "__CLOUD__" : "") : config.topLeftDecor,
-          coupleIllustration: cloudRef ? (cloudRef.customCouple ? "__CLOUD__" : "") : config.coupleIllustration,
-          galleryPhotos: cloudRef ? cloudRef.cloudGallery : config.galleryPhotos
+          updatedAt: Date.now()
         });
         persistConfig();
 
@@ -2328,7 +2300,6 @@
           await navigator.clipboard.writeText(htmlOut);
           showToast("✅ Copied! Paste into GitHub index.html and Commit");
         } catch (e) {
-          // Fallback for older browsers
           const ta = document.createElement("textarea");
           ta.value = htmlOut;
           ta.style.position = "fixed";
@@ -2341,12 +2312,14 @@
         }
       });
 
-      // --- ONE-TAP FREE CLOUD PUBLISH (PANTRY.CLOUD) ---
+      // --- ONE-TAP JSONBIN.IO LIVE CLOUD PUBLISH ---
       cloudPublishBtn.addEventListener("click", async () => {
         captureCurrentFieldsIntoConfig();
-        const pid = pantryIdInput.value.trim();
-        if (!pid) {
-          cloudStatus.textContent = "❌ Please paste your free Pantry ID first (from getpantry.cloud).";
+        const apiKey = jsonbinKeyInput.value.trim();
+        const binId = jsonbinBinInput.value.trim();
+
+        if (!apiKey || !binId) {
+          cloudStatus.textContent = "❌ Please paste both your JSONBin.io X-Master-Key and Bin ID first.";
           cloudStatus.style.color = "#b02828";
           return;
         }
@@ -2354,65 +2327,49 @@
         cloudPublishBtn.disabled = true;
         cloudShareWrap.style.display = "none";
         cloudStatus.style.color = "#0f6b6b";
-        cloudStatus.textContent = "Uploading pictures & settings to Cloud...";
+        cloudStatus.textContent = "Uploading pictures & settings to JSONBin.io...";
 
         try {
           const now = Date.now();
-          const cloudGallery = [];
-          const customGift = Boolean(config.giftBox);
-          const customRoses = Boolean(config.topLeftDecor);
-          const customCouple = Boolean(config.coupleIllustration);
-
-          // 1. Upload custom main pictures to separate baskets (keeps each request small <50KB)
-          const uploads = [];
-          if (customGift) {
-            uploads.push(pantryPut(pid, CLOUD_GIFT_BASKET, { data: config.giftBox }));
-          }
-          if (customRoses) {
-            uploads.push(pantryPut(pid, CLOUD_ROSE_BASKET, { data: config.topLeftDecor }));
-          }
-          if (customCouple) {
-            uploads.push(pantryPut(pid, CLOUD_COUPLE_BASKET, { data: config.coupleIllustration }));
-          }
-
-          // 2. Upload each base64 gallery photo to its own basket; keep URLs directly in config
-          for (let i = 0; i < config.galleryPhotos.length; i++) {
-            const item = config.galleryPhotos[i];
-            if (item.startsWith("data:")) {
-              cloudGallery.push("__PHOTO_BASKET__");
-              uploads.push(pantryPut(pid, CLOUD_PHOTO_PREFIX + i, { data: item }));
-            } else {
-              cloudGallery.push(item);
-            }
-          }
-
-          // 3. Upload small main config basket last
-          const mainMeta = {
+          const payload = {
             updatedAt: now,
             passcode: config.passcode,
             adminCode: config.adminCode,
             letterText: config.letterText,
             newYearNote: config.newYearNote,
-            giftBoxIsCustom: customGift,
-            topLeftDecorIsCustom: customRoses,
-            coupleIllustrationIsCustom: customCouple,
-            galleryPhotos: cloudGallery
+            giftBox: config.giftBox || "",
+            topLeftDecor: config.topLeftDecor || "",
+            coupleIllustration: config.coupleIllustration || "",
+            galleryPhotos: config.galleryPhotos.slice()
           };
-          uploads.push(pantryPut(pid, CLOUD_CONFIG_BASKET, mainMeta));
 
-          await Promise.all(uploads);
+          // Check total payload size (JSONBin free bin limit is 100KB; warn if too big)
+          const payloadStr = JSON.stringify(payload);
+          if (payloadStr.length > 95 * 1024) {
+            // If base64 images make it too large for the 100KB free bin, strip the giant base64 strings
+            // and tell user to use image URLs or upgrade bin size.
+            cloudStatus.textContent = "⚠️ Photos are too large for JSONBin's 100KB free bin (" +
+              (payloadStr.length / 1024).toFixed(0) + "KB). Use fewer/smaller photos or paste image URLs instead.";
+            cloudStatus.style.color = "#b02828";
+            cloudPublishBtn.disabled = false;
+            return;
+          }
+
+          await jsonbinUpload(binId, apiKey, payload);
 
           config.updatedAt = now;
+          config.jsonbinKey = apiKey;
+          config.jsonbinBinId = binId;
           persistConfig();
 
           const shareUrl = `https://shahabullhaq51.github.io/Love/?v=${now}`;
           cloudShareLink.value = shareUrl;
           cloudShareWrap.style.display = "block";
-          cloudStatus.textContent = "✅ Published Live to Cloud! Friends opening your link will now see all new pictures, PIN & texts.";
+          cloudStatus.textContent = "✅ Published Live to JSONBin.io! Friends opening your link will now see all new pictures, PIN & texts.";
           cloudStatus.style.color = "#0f6b6b";
           showToast("☁️ Live Cloud Sync Complete!");
         } catch (err) {
-          cloudStatus.textContent = "❌ Cloud Sync failed: " + (err.message || "Check your Pantry ID and internet");
+          cloudStatus.textContent = "❌ Cloud Sync failed: " + (err.message || "Check your key/bin ID and internet");
           cloudStatus.style.color = "#b02828";
         } finally {
           cloudPublishBtn.disabled = false;
